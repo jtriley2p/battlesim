@@ -62,6 +62,8 @@ contract Cashout is Owned(msg.sender) {
     /// @param receiver Receiver of the payout.
     /// @param dummyToken Dummy token to cashout.
     function cashout(address receiver, ERC20 dummyToken) public {
+        require(dummyTokens[dummyToken], "not valid token");
+
         uint256 balance = dummyToken.balanceOf(msg.sender);
 
         require(dummyToken.transferFrom(msg.sender, address(this), balance));

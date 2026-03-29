@@ -53,7 +53,7 @@ contract DeployBattleSim is Script {
         // Transaction 03:
         //
         // Transfer the real token to the system controller.
-        usdc.transfer(address(systemController), prizePool);
+        require(usdc.transfer(address(systemController), prizePool));
 
         // -----------------------------------------------------------------------------------------
         // Transaction 04:
@@ -106,8 +106,8 @@ contract DeployBattleSim is Script {
         tokenDeployments[1].transfers[1] = Transfer({receiver: lp1, amount: 500_000e18});
 
         tokenDeployments[2] = TokenDeployment({
-            name: "BToken",
-            symbol: "BT",
+            name: "CToken",
+            symbol: "CT",
             decimals: 18,
             supply: 1_000_000e18,
             transfers: new Transfer[](2)
@@ -170,10 +170,10 @@ contract DeployBattleSim is Script {
         inProtocol[3] = lp0;
         inProtocol[4] = lp1;
         inProtocol[5] = arbitrageur;
-        inProtocol[3] = address(factory);
-        inProtocol[4] = address(pairs[0]);
-        inProtocol[4] = address(pairs[1]);
-        inProtocol[4] = address(pairs[2]);
+        inProtocol[6] = address(factory);
+        inProtocol[7] = address(pairs[0]);
+        inProtocol[8] = address(pairs[1]);
+        inProtocol[9] = address(pairs[2]);
 
         systemController.addInProtocol(dummyTokens, inProtocol);
 

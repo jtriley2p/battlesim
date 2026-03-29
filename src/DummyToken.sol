@@ -53,7 +53,7 @@ contract DummyToken is ERC20, Owned {
     /// @dev If sender is not in-protocol, they must only transfer to cashout.
     function transfer(address receiver, uint256 amount) public override returns (bool) {
         if (!inProtocol[msg.sender]) {
-            require(msg.sender != CASHOUT, "transfer unauthorized, use cashout box");
+            require(receiver == CASHOUT, "transfer unauthorized, use cashout box");
         }
 
         return super.transfer(receiver, amount);
@@ -64,7 +64,7 @@ contract DummyToken is ERC20, Owned {
     /// @dev If sender is not in-protocol, they must only transfer to cashout.
     function transferFrom(address sender, address receiver, uint256 amount) public override returns (bool) {
         if (!inProtocol[sender]) {
-            require(sender != CASHOUT, "transfer unauthorized, use cashout box");
+            require(receiver == CASHOUT, "transfer unauthorized, use cashout box");
         }
 
         return super.transferFrom(sender, receiver, amount);

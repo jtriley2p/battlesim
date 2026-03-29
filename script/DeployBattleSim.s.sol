@@ -31,7 +31,7 @@ contract DeployBattleSim is Script {
 
     /// @notice Deploys the protocol and initiates the battlechain deployment.
     function run() public {
-        vm.startBroadcast();
+        vm.startBroadcast(adminPk);
 
         // -----------------------------------------------------------------------------------------
         // Transaction 01:
